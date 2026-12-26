@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>美区 Apple Account 自助注册与安全配置交互式全指南</title>
+  <!-- 引入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入 Inter 字体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"PingFang SC"', '"Microsoft YaHei"', 'sans-serif'],
+          },
+          colors: {
+            navy: '#0F294A',
+            tech: '#2563EB',
+            safe: '#15803D',
+            warn: '#B45309',
+            danger: '#B91C1C',
+            surface: '#F8FAFC',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* 自定义平滑过渡与打印优化样式 */
+    body {
+      background-color: #F8FAFC;
+      color: #1E293B;
+    }
+    .accordion-content {
+      transition: max-height 0.28s ease, opacity 0.25s ease;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #FFFFFF !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-blue-100 selection:text-navy">
+
+  <!-- ===================================================================== -->
+  <!-- 顶部合规与独立第三方声明条                                              -->
+  <!-- ===================================================================== -->
+  <div class="bg-navy text-slate-100 text-xs sm:text-sm py-2 px-4 text-center">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+      <span class="inline-flex items-center gap-1.5 font-semibold text-amber-300">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+        </svg>
+        独立第三方自助图文教程 · 非 Apple 官方网站
+      </span>
+      <span class="hidden sm:inline text-slate-400">|</span>
+      <span class="text-slate-200">
+        隐私安全承诺：本页为纯静态离线指南，不收集、不存储、不传输任何个人信息。
+      </span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 顶部 Sticky 导航栏（含实时进度条与快捷锚点）                            -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <!-- 标题与进度 -->
+        <div class="flex items-center justify-between gap-4">
+          <a href="#top" class="flex items-center gap-2.5 group">
+            <div class="w-8 h-8 rounded-lg bg-navy text-white flex items-center justify-center font-bold text-sm shrink-0">
+              ID
+            </div>
+            <div>
+              <div class="text-sm sm:text-base font-bold text-navy leading-tight group-hover:text-tech transition-colors">
+                美区 Apple Account 自助指南
+              </div>
+              <div class="text-[11px] text-slate-500">纯前端静态参考 · 自主操作</div>
+            </div>
+          </a>
+
+          <!-- 移动端进度徽章 -->
+          <div class="md:hidden flex items-center gap-2 bg-slate-100 px-2.5 py-1 rounded-full">
+            <span class="text-xs font-medium text-slate-600">进度</span>
+            <span id="progress-text-mobile" class="text-xs font-bold text-tech">0%</span>
+          </div>
+        </div>
+
+        <!-- 快捷跳转锚点 -->
+        <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto pb-1 md:pb-0 text-xs sm:text-sm font-medium text-slate-600" aria-label="页面导航">
+          <a href="#checklist" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-navy whitespace-nowrap transition-colors">准备清单</a>
+          <a href="#steps" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-navy whitespace-nowrap transition-colors">注册流程</a>
+          <a href="#billing" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-navy whitespace-nowrap transition-colors">账单格式科普</a>
+          <a href="#security" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-navy whitespace-nowrap transition-colors">安全防锁机</a>
+          <a href="#troubleshooting" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-navy whitespace-nowrap transition-colors">故障排查</a>
+          <a href="#compliance" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-navy whitespace-nowrap transition-colors">合规声明</a>
+        </nav>
+
+        <!-- 桌面端进度条 -->
+        <div class="hidden md:flex items-center gap-3 min-w-[170px]">
+          <div class="flex-1">
+            <div class="flex justify-between text-[11px] font-medium text-slate-500 mb-1">
+              <span>整体完成进度</span>
+              <span id="progress-text-desktop" class="font-bold text-tech">0%</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div id="progress-bar-desktop" class="h-full bg-tech rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 移动端底部细进度条 -->
+    <div class="md:hidden w-full h-1 bg-slate-200">
+      <div id="progress-bar-mobile" class="h-full bg-tech transition-all duration-300" style="width: 0%;"></div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12 sm:space-y-16">
+
+    <!-- ===================================================================== -->
+    <!-- 模块 1：Hero 概览区                                                     -->
+    <!-- ===================================================================== -->
+    <section class="space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10 relative overflow-hidden">
+        <div class="max-w-3xl space-y-4">
+          <div class="inline-flex flex-wrap items-center gap-2 text-xs font-semibold">
+            <span class="px-3 py-1 rounded-full bg-blue-50 text-tech border border-blue-200">官方完全免费注册</span>
+            <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">预计耗时 5–10 分钟</span>
+            <span class="px-3 py-1 rounded-full bg-emerald-50 text-safe border border-emerald-200">中国大陆正常网络即可访问官网</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl font-bold text-navy tracking-tight leading-snug">
+            美区 Apple Account（原 Apple ID）<br class="hidden sm:inline" />自助注册与安全配置全指南
+          </h1>
+
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            本指南系统整理了通过苹果官方网站与设备原生界面创建美国地区 Apple 账户的完整步骤、账单字段格式说明、防锁机安全准则与常见报错排查方法。全程由您本人自主完成，无需任何第三方代操作。
+          </p>
+        </div>
+
+        <!-- 3 个关键信息卡片 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
+          <!-- 卡片 1：官方直达入口 -->
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-tech">官方直达入口</div>
+              <h2 class="text-base font-bold text-navy">Apple 账户官方管理页</h2>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                请认准苹果官方域名 <code class="text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200 text-navy">account.apple.com</code>，在中国大陆正常网络环境下即可直接打开。
+              </p>
+            </div>
+            <a href="https://account.apple.com" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-tech hover:bg-blue-700 text-white text-sm font-semibold transition-colors shadow-sm">
+              前往 Apple 官网创建
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- 卡片 2：隐私安全承诺 -->
+          <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-5 space-y-2">
+            <div class="flex items-center gap-2 text-safe font-bold text-sm">
+              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+              绝对不填任何隐私信息
+            </div>
+            <p class="text-xs sm:text-sm text-emerald-950/90 leading-relaxed">
+              <strong>隐私安全承诺：</strong>本页为纯静态离线指南，不收集、不存储、不传输任何个人信息。请仅在苹果官方网站或设备系统原生界面输入您的个人资料。
+            </p>
+          </div>
+
+          <!-- 卡片 3：防锁机前置提醒 -->
+          <div class="rounded-xl bg-red-50/80 border border-red-200 p-5 space-y-2">
+            <div class="flex items-center gap-2 text-danger font-bold text-sm">
+              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+              </svg>
+              重要前置提醒：仅登录 App Store
+            </div>
+            <p class="text-xs sm:text-sm text-red-950/90 leading-relaxed">
+              新注册的美区账户<strong>仅建议在 App Store 内登录使用</strong>，切勿随意在手机“设置”顶部切换主 iCloud 账户，以免导致相册、通讯录串号或触发“查找我的 iPhone”锁机风险。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 模块 2：注册前准备核对清单（可点击勾选，联动进度条）                    -->
+    <!-- ===================================================================== -->
+    <section id="checklist" class="scroll-mt-24 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-tech">Step 0 · 注册前准备</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-navy mt-1">注册前准备核对清单</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500">点击左侧复选框标记准备就绪，点击条目可展开详细说明</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- 准备项 1 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm transition-all print-break-inside-avoid" data-check-card="prep-1">
+          <div class="flex items-start gap-3.5">
+            <button type="button" onclick="toggleCheck('prep-1')" aria-label="勾选准备项1"
+                    class="check-btn mt-0.5 w-6 h-6 rounded-lg border-2 border-slate-300 flex items-center justify-center shrink-0 transition-colors hover:border-tech"
+                    data-id="prep-1">
+              <svg class="w-4 h-4 text-white hidden" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+              </svg>
+            </button>
+            <div class="flex-1 min-w-0">
+              <button type="button" onclick="toggleDetail('prep-detail-1')" class="w-full text-left flex items-center justify-between gap-2">
+                <h3 class="font-bold text-navy text-sm sm:text-base">1. 全新未注册过 Apple 账户的常用邮箱</h3>
+                <span class="text-xs text-tech font-medium shrink-0">详情</span>
+              </button>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                建议使用您本人长期使用的正规电子邮箱（如常见国内或国际主流邮箱）。
+              </p>
+              <div id="prep-detail-1" class="mt-3 pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-600 space-y-1.5 hidden">
+                <p>• 该邮箱将成为您的 <strong>Apple Account 主登录名</strong>，注册时需接收 6 位数字验证邮件。</p>
+                <p>• 请勿使用一次性临时邮箱，否则日后找回密码、接收安全通知或解封账户时会非常困难。</p>
+                <p>• 确保该邮箱此前未绑定过任何其他地区（含国区）的 Apple 账户。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 准备项 2 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm transition-all print-break-inside-avoid" data-check-card="prep-2">
+          <div class="flex items-start gap-3.5">
+            <button type="button" onclick="toggleCheck('prep-2')" aria-label="勾选准备项2"
+                    class="check-btn mt-0.5 w-6 h-6 rounded-lg border-2 border-slate-300 flex items-center justify-center shrink-0 transition-colors hover:border-tech"
+                    data-id="prep-2">
+              <svg class="w-4 h-4 text-white hidden" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+              </svg>
+            </button>
+            <div class="flex-1 min-w-0">
+              <button type="button" onclick="toggleDetail('prep-detail-2')" class="w-full text-left flex items-center justify-between gap-2">
+                <h3 class="font-bold text-navy text-sm sm:text-base">2. 可正常接收短信或语音的本人手机号</h3>
+                <span class="text-xs text-tech font-medium shrink-0">详情</span>
+              </button>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                中国大陆 +86 手机号即可直接用于双重认证与账户找回。
+              </p>
+              <div id="prep-detail-2" class="mt-3 pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-600 space-y-1.5 hidden">
+                <p>• 苹果支持使用中国大陆（+86）本人手机号作为受信任电话号码来验证美区账户。</p>
+                <p>• <strong>风控提醒：</strong>同一个手机号若在短时间内或累计注册了过多 Apple 账户，容易触发苹果系统的反滥用风控提示。</p>
+                <p>• 切勿使用网上公开的“接码平台”号码，否则极易被他人找回盗号或直接封禁。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 准备项 3 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm transition-all print-break-inside-avoid" data-check-card="prep-3">
+          <div class="flex items-start gap-3.5">
+            <button type="button" onclick="toggleCheck('prep-3')" aria-label="勾选准备项3"
+                    class="check-btn mt-0.5 w-6 h-6 rounded-lg border-2 border-slate-300 flex items-center justify-center shrink-0 transition-colors hover:border-tech"
+                    data-id="prep-3">
+              <svg class="w-4 h-4 text-white hidden" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+              </svg>
+            </button>
+            <div class="flex-1 min-w-0">
+              <button type="button" onclick="toggleDetail('prep-detail-3')" class="w-full text-left flex items-center justify-between gap-2">
+                <h3 class="font-bold text-navy text-sm sm:text-base">3. 出生日期与年龄规则核对</h3>
+                <span class="text-xs text-tech font-medium shrink-0">详情</span>
+              </button>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                需年满 13 周岁方可独立创建，建议如实填写并牢记日期。
+              </p>
+              <div id="prep-detail-3" class="mt-3 pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-600 space-y-1.5 hidden">
+                <p>• 按苹果官方规则，美国地区独立创建 Apple 账户须年满 <strong>13 周岁</strong>；13 岁以下儿童需由家长通过“家人共享”协助创建。</p>
+                <p>• 建议如实填写出生日期；成年人（满 18 周岁）账户可正常下载全年龄段合规应用，避免部分功能受青少年模式限制。</p>
+                <p>• 出生日期在未来联系苹果官方客服验证身份时非常关键，请务必记住。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 准备项 4 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm transition-all print-break-inside-avoid" data-check-card="prep-4">
+          <div class="flex items-start gap-3.5">
+            <button type="button" onclick="toggleCheck('prep-4')" aria-label="勾选准备项4"
+                    class="check-btn mt-0.5 w-6 h-6 rounded-lg border-2 border-slate-300 flex items-center justify-center shrink-0 transition-colors hover:border-tech"
+                    data-id="prep-4">
+              <svg class="w-4 h-4 text-white hidden" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+              </svg>
+            </button>
+            <div class="flex-1 min-w-0">
+              <button type="button" onclick="toggleDetail('prep-detail-4')" class="w-full text-left flex items-center justify-between gap-2">
+                <h3 class="font-bold text-navy text-sm sm:text-base">4. 强密码编写规则自查（本页不收集密码）</h3>
+                <span class="text-xs text-tech font-medium shrink-0">详情</span>
+              </button>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                请提前在本地密码管理器或纸质笔记本中构思符合要求的强密码。
+              </p>
+              <div id="prep-detail-4" class="mt-3 pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-600 space-y-1.5 hidden">
+                <p class="font-semibold text-navy">苹果官方密码硬性要求：</p>
+                <p>• 长度至少 <strong>8 个字符</strong>（推荐 12 位以上）；</p>
+                <p>• 必须同时包含 <strong>大写字母、小写字母和数字</strong>；</p>
+                <p>• 不能与邮箱名、姓名重复，避免连续 3 个以上相同字符或常见弱口令；</p>
+                <p>• 建议使用系统自带“密码”App、主流加密密码管理器或离线纸质安全记录妥善保管。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 模块 3：多设备分步交互式注册指南（3 个 Tab 切换）                       -->
+    <!-- ===================================================================== -->
+    <section id="steps" class="scroll-mt-24 space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-tech">Step 1–6 · 核心操作流程</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-navy mt-1">多设备分步交互式注册指南</h2>
+      </div>
+
+      <!-- Tab 切换栏 -->
+      <div class="bg-slate-200/70 p-1.5 rounded-2xl inline-flex flex-wrap gap-1.5 w-full sm:w-auto no-print" role="tablist">
+        <button type="button" onclick="switchTab('tab-web')" id="btn-tab-web" role="tab" aria-selected="true"
+                class="tab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-navy shadow-sm">
+          推荐：网页端创建 + App Store 激活
+        </button>
+        <button type="button" onclick="switchTab('tab-ios')" id="btn-tab-ios" role="tab" aria-selected="false"
+                class="tab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-navy">
+          iPhone / iPad 设备端创建
+        </button>
+        <button type="button" onclick="switchTab('tab-pc')" id="btn-tab-pc" role="tab" aria-selected="false"
+                class="tab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-navy">
+          Mac 与 Windows PC 端创建
+        </button>
+      </div>
+
+      <!-- Tab 1：网页端创建 + App Store 激活（6 步详细） -->
+      <div id="tab-web" class="tab-panel space-y-4">
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-xs sm:text-sm text-blue-950">
+          <strong>为什么推荐此路径？</strong> 在浏览器中完成基础注册可以避免误触手机主 iCloud 设置；随后直接在 App Store 内下载免费应用触发“检查 (Review)”，更容易正常出现付款方式“无 (None)”选项。
+        </div>
+
+        <!-- 步骤 1 -->
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm print-break-inside-avoid" data-check-card="step-1">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="space-y-2.5 flex-1">
+              <div class="flex items-center gap-2.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-navy text-white text-xs font-bold">第 1 步</span>
+                <h3 class="text-base sm:text-lg font-bold text-navy">打开苹果官网创建入口</h3>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                在电脑或手机浏览器（<strong>建议使用无痕 / 隐私浏览模式</strong>，减少旧缓存干扰）中访问官方地址
+                <a href="https://account.apple.com" target="_blank" rel="noopener noreferrer" class="text-tech underline font-medium">account.apple.com</a>，点击页面右上角或下方的 <strong>“创建你的 Apple 账户”</strong>（Create Your Apple Account）。
+              </p>
+              <div class="bg-slate-50 rounded-xl p-3.5 text-xs sm:text-sm text-slate-600 border border-slate-100">
+                <strong>避坑小贴士：</strong>全程使用中国大陆正常家庭宽带或手机流量即可打开苹果官网，请勿频繁刷新或短时间内多次重复提交表单。
+              </div>
+            </div>
+            <button type="button" onclick="toggleCheck('step-1')" data-id="step-1"
+                    class="step-mark-btn no-print shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:border-safe hover:text-safe transition-colors">
+              <span>标记已完成</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- 步骤 2 -->
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm print-break-inside-avoid" data-check-card="step-2">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="space-y-2.5 flex-1">
+              <div class="flex items-center gap-2.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-navy text-white text-xs font-bold">第 2 步</span>
+                <h3 class="text-base sm:text-lg font-bold text-navy">填写基础信息与地区“美国”</h3>
+              </div>
+              <ul class="text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+                <li><strong>姓名：</strong>填写您的真实姓名（中文或拼音均可）。</li>
+                <li><strong>国家或地区：</strong>下拉选择 <strong>美国 (United States)</strong>。</li>
+                <li><strong>出生日期：</strong>按格式填写您的真实出生日期（需满 13 周岁）。</li>
+                <li><strong>电子邮箱与密码：</strong>输入准备好的全新邮箱与符合要求的强密码。</li>
+                <li><strong>电话号码：</strong>国家区号选 <strong>中国大陆 (+86)</strong>，输入本人手机号，验证方式默认选择“短信”。</li>
+              </ul>
+              <div class="bg-slate-50 rounded-xl p-3.5 text-xs sm:text-sm text-slate-600 border border-slate-100">
+                <strong>页面底部：</strong>输入页面显示的图形验证码后，点击“继续”。通知偏好（公告/音乐与电视等）可按个人喜好取消勾选。
+              </div>
+            </div>
+            <button type="button" onclick="toggleCheck('step-2')" data-id="step-2"
+                    class="step-mark-btn no-print shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:border-safe hover:text-safe transition-colors">
+              <span>标记已完成</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- 步骤 3 -->
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm print-break-inside-avoid" data-check-card="step-3">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="space-y-2.5 flex-1">
+              <div class="flex items-center gap-2.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-navy text-white text-xs font-bold">第 3 步</span>
+                <h3 class="text-base sm:text-lg font-bold text-navy">完成邮箱与手机双重验证</h3>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                系统会先向您的邮箱发送一封包含 6 位数字验证码的邮件，输入并点击“继续”；随后向您的手机发送 6 位短信验证码，输入后即可完成网页端基础账户创建。
+              </p>
+              <div class="bg-amber-50 rounded-xl p-3.5 text-xs sm:text-sm text-amber-900 border border-amber-200">
+                <strong>注意：</strong>网页端注册成功后，账户尚未在 App Store 完成商店初始化，仍需在下方第 4–6 步中于 Apple 设备上完成首次商店检查与双重认证确认。
+              </div>
+            </div>
+            <button type="button" onclick="toggleCheck('step-3')" data-id="step-3"
+                    class="step-mark-btn no-print shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:border-safe hover:text-safe transition-colors">
+              <span>标记已完成</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- 步骤 4 -->
+        <article class="bg-white rounded-2xl border-2 border-red-200 p-5 sm:p-6 shadow-sm print-break-inside-avoid" data-check-card="step-4">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="space-y-2.5 flex-1">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full bg-danger text-white text-xs font-bold">第 4 步 · 关键安全节点</span>
+                <h3 class="text-base sm:text-lg font-bold text-navy">仅在 App Store 中切换登录新账户</h3>
+              </div>
+              <div class="bg-red-50 text-red-900 rounded-xl p-3.5 text-xs sm:text-sm border border-red-200 font-medium">
+                再次强调：请打开桌面上的蓝色 <strong>App Store</strong> 图标，<strong>绝对不要</strong>在系统“设置”顶部的 iCloud 处退出或登录！
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                操作路径：打开 <strong>App Store</strong> → 点击右上角个人头像 → 页面滑到最底部点击 <strong>“退出登录”</strong>（仅退出商店，不影响手机里已安装的 App 和 iCloud 数据）→ 回到顶部输入刚注册的美区邮箱与密码 → 点击“登录”。
+              </p>
+            </div>
+            <button type="button" onclick="toggleCheck('step-4')" data-id="step-4"
+                    class="step-mark-btn no-print shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:border-safe hover:text-safe transition-colors">
+              <span>标记已完成</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- 步骤 5 -->
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm print-break-inside-avoid" data-check-card="step-5">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="space-y-2.5 flex-1">
+              <div class="flex items-center gap-2.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-navy text-white text-xs font-bold">第 5 步</span>
+                <h3 class="text-base sm:text-lg font-bold text-navy">下载任意免费官方应用触发商店激活</h3>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                登录成功后，在 App Store 搜索栏搜索任意一款<strong>免费应用</strong>（例如 Apple 官方自带的 Pages、Keynote 等），点击 <strong>“获取 (Get)”</strong> 并验证安装。此时系统会弹出提示：
+                <em>“此 Apple 账户尚未在 iTunes 商店使用过”</em>，请点击 <strong>“检查 (Review)”</strong>。
+              </p>
+            </div>
+            <button type="button" onclick="toggleCheck('step-5')" data-id="step-5"
+                    class="step-mark-btn no-print shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:border-safe hover:text-safe transition-colors">
+              <span>标记已完成</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- 步骤 6 -->
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm print-break-inside-avoid" data-check-card="step-6">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="space-y-2.5 flex-1">
+              <div class="flex items-center gap-2.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-navy text-white text-xs font-bold">第 6 步</span>
+                <h3 class="text-base sm:text-lg font-bold text-navy">同意条款、核对付款方式为“无”并填写账单地址</h3>
+              </div>
+              <ul class="text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+                <li>确认国家/地区为 <strong>United States</strong>，打开 <strong>“同意条款与条件”</strong> 开关，点击右上角“下一页 (Next)”。</li>
+                <li><strong>付款方式：</strong>保持不勾选任何银行卡/PayPal（系统默认为 <strong>无 / None</strong> 即可跳过绑卡）。</li>
+                <li><strong>账单地址：</strong>按规范格式填写合法的美国账单地址字段（字段含义可参考下方模块 4 科普）。</li>
+                <li>点击右上角 <strong>“下一页 (Next)”</strong>，看到“Apple 账户已创建”提示后点击继续，即大功告成。</li>
+              </ul>
+            </div>
+            <button type="button" onclick="toggleCheck('step-6')" data-id="step-6"
+                    class="step-mark-btn no-print shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:border-safe hover:text-safe transition-colors">
+              <span>标记已完成</span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Tab 2：iPhone / iPad 设备端直接创建 -->
+      <div id="tab-ios" class="tab-panel hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <h3 class="text-lg font-bold text-navy">方式 A：在 App Store 内直接创建新账户</h3>
+          <ol class="list-decimal list-inside space-y-2 text-sm text-slate-600 leading-relaxed">
+            <li>打开 iPhone / iPad 上的 <strong>App Store</strong>，点击右上角头像，滑到底部退出当前登录的商店账号。</li>
+            <li>再次点击右上角头像，选择 <strong>“创建新的 Apple 账户”</strong>（若未显示，建议直接采用 Tab 1 网页端创建流程）。</li>
+            <li>输入全新邮箱、强密码，并将国家或地区设为 <strong>美国 (United States)</strong>，同意条款与条件。</li>
+            <li>按页面提示输入本人姓名、出生日期、合法账单地址（付款方式选“无 / None”）及本人手机号，完成短信与邮箱验证即可。</li>
+          </ol>
+        </div>
+
+        <div class="bg-amber-50/70 rounded-2xl border border-amber-200 p-6 space-y-3">
+          <h3 class="text-base font-bold text-warn">方式 B：将已有国区账号更改地区的前置条件（官方规则）</h3>
+          <p class="text-xs sm:text-sm text-amber-950/90 leading-relaxed">
+            一般更推荐<strong>单独注册一个新账号</strong>专供 App Store 使用，而不是修改您的主力国区账号。如果您确实希望更改现有账户的国家或地区，根据
+            <a href="https://support.apple.com/zh-cn/108647" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-navy">苹果官方支持文档</a>，必须先满足以下全部条件：
+          </p>
+          <ul class="list-disc list-inside text-xs sm:text-sm text-amber-950/90 space-y-1">
+            <li>账户余额必须完全清零（如有小额余额需消费完毕或联系苹果官方客服清零）；</li>
+            <li>取消所有正在进行的订阅（如 Apple Music、iCloud+ 等），并等待当前计费周期彻底到期；</li>
+            <li>没有尚未完成的预购、租借影片或正在处理中的退款申请；</li>
+            <li>若加入了“家人共享”群组，需先退出群组。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tab 3：Mac 与 Windows PC 端创建 -->
+      <div id="tab-pc" class="tab-panel hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+          <div class="inline-block px-2.5 py-0.5 rounded-full bg-slate-100 text-navy text-xs font-bold">macOS</div>
+          <h3 class="text-lg font-bold text-navy">在 Mac 上创建</h3>
+          <ol class="list-decimal list-inside space-y-2 text-sm text-slate-600 leading-relaxed">
+            <li>若仅用于下载应用，推荐直接打开 Mac 的 <strong>App Store</strong>，在菜单栏点击“商店” → “退出登录”，再登录网页端创建好的美区账户。</li>
+            <li>如需在系统层创建全新账户：打开 <strong>系统设置</strong>（或系统偏好设置）→ 点击侧边栏顶部的 <strong>“登录”</strong> → 点击 <strong>“创建 Apple 账户”</strong>，按屏幕提示填写信息与双重验证。</li>
+          </ol>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+          <div class="inline-block px-2.5 py-0.5 rounded-full bg-slate-100 text-navy text-xs font-bold">Windows</div>
+          <h3 class="text-lg font-bold text-navy">在 Windows PC 上创建</h3>
+          <ol class="list-decimal list-inside space-y-2 text-sm text-slate-600 leading-relaxed">
+            <li>推荐直接打开电脑浏览器访问 <a href="https://account.apple.com" target="_blank" rel="noopener noreferrer" class="text-tech underline">account.apple.com</a> 按 Tab 1 流程创建。</li>
+            <li>也可从 Microsoft Store 安装官方 <strong>Apple Music</strong> 或 <strong>Apple TV</strong> 应用，打开后在左下角点击 <strong>“登录”</strong> → 选择 <strong>“创建新的 Apple 账户”</strong>，按步骤完成验证。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 模块 4：美国账单地址格式与免税州科普                                    -->
+    <!-- ===================================================================== -->
+    <section id="billing" class="scroll-mt-24 space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-tech">Billing Format · 知识科普</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-navy mt-1">美国账单地址格式与常见免税州科普</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          本模块仅作美国地址栏位结构与消费税常识科普，<strong>不提供虚假身份或随机假地址生成功能</strong>。请遵守 Apple 媒体服务条款，如实规范填写合法账单信息。
+        </p>
+      </div>
+
+      <!-- 栏位含义卡片 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4 print-break-inside-avoid">
+        <h3 class="text-base font-bold text-navy">Apple 账单页常见中英文栏位含义</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-tech">Street</div>
+            <div class="text-sm font-bold text-navy mt-0.5">街道地址</div>
+            <p class="text-xs text-slate-600 mt-1">门牌号 + 街道名称（如 123 Main St），第二行可留空。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-tech">City</div>
+            <div class="text-sm font-bold text-navy mt-0.5">城市名称</div>
+            <p class="text-xs text-slate-600 mt-1">对应州内的合法城市英文名（如 Portland）。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-tech">State</div>
+            <div class="text-sm font-bold text-navy mt-0.5">州代码</div>
+            <p class="text-xs text-slate-600 mt-1">在下拉菜单中选择对应州名或两位大写缩写（如 OR）。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-tech">ZIP Code</div>
+            <div class="text-sm font-bold text-navy mt-0.5">邮政编码</div>
+            <p class="text-xs text-slate-600 mt-1">固定为 <strong>5 位纯数字</strong>，须与所选州和城市匹配。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-tech">Phone</div>
+            <div class="text-sm font-bold text-navy mt-0.5">账单联系电话</div>
+            <p class="text-xs text-slate-600 mt-1">固定格式为 <strong>3 位区号 + 7 位号码</strong>（共 10 位数字）。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 个无州级消费税州科普表 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print-break-inside-avoid">
+        <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-navy">美国 5 个无州级消费税（Sales Tax）的州格式常识</h3>
+            <p class="text-xs text-slate-500 mt-0.5">以下邮编前缀与区号仅作结构格式演示，标注“示例格式，非可用真实地址”</p>
+          </div>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-medium self-start">
+            仅作科普参考
+          </span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                <th class="py-3 px-4 font-semibold">州名（中/英）</th>
+                <th class="py-3 px-4 font-semibold">两位缩写</th>
+                <th class="py-3 px-4 font-semibold">邮编格式范围（5位）</th>
+                <th class="py-3 px-4 font-semibold">常见电话区号格式</th>
+                <th class="py-3 px-4 font-semibold">税制特点备注</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr class="hover:bg-slate-50/60">
+                <td class="py-3 px-4 font-semibold text-navy">俄勒冈州 (Oregon)</td>
+                <td class="py-3 px-4"><code class="px-1.5 py-0.5 bg-slate-100 rounded font-bold">OR</code></td>
+                <td class="py-3 px-4">970xx – 979xx <span class="text-slate-400">(示例格式)</span></td>
+                <td class="py-3 px-4">503 / 971 / 541 + 7位</td>
+                <td class="py-3 px-4">无州级与地方通用消费税</td>
+              </tr>
+              <tr class="hover:bg-slate-50/60">
+                <td class="py-3 px-4 font-semibold text-navy">特拉华州 (Delaware)</td>
+                <td class="py-3 px-4"><code class="px-1.5 py-0.5 bg-slate-100 rounded font-bold">DE</code></td>
+                <td class="py-3 px-4">197xx – 199xx <span class="text-slate-400">(示例格式)</span></td>
+                <td class="py-3 px-4">302 + 7位</td>
+                <td class="py-3 px-4">无州级与地方通用消费税</td>
+              </tr>
+              <tr class="hover:bg-slate-50/60">
+                <td class="py-3 px-4 font-semibold text-navy">蒙大拿州 (Montana)</td>
+                <td class="py-3 px-4"><code class="px-1.5 py-0.5 bg-slate-100 rounded font-bold">MT</code></td>
+                <td class="py-3 px-4">590xx – 599xx <span class="text-slate-400">(示例格式)</span></td>
+                <td class="py-3 px-4">406 + 7位</td>
+                <td class="py-3 px-4">无州级通用消费税</td>
+              </tr>
+              <tr class="hover:bg-slate-50/60">
+                <td class="py-3 px-4 font-semibold text-navy">新罕布什尔州 (New Hampshire)</td>
+                <td class="py-3 px-4"><code class="px-1.5 py-0.5 bg-slate-100 rounded font-bold">NH</code></td>
+                <td class="py-3 px-4">030xx – 038xx <span class="text-slate-400">(示例格式)</span></td>
+                <td class="py-3 px-4">603 + 7位</td>
+                <td class="py-3 px-4">无州级通用消费税</td>
+              </tr>
+              <tr class="hover:bg-slate-50/60">
+                <td class="py-3 px-4 font-semibold text-navy">阿拉斯加州 (Alaska)</td>
+                <td class="py-3 px-4"><code class="px-1.5 py-0.5 bg-slate-100 rounded font-bold">AK</code></td>
+                <td class="py-3 px-4">995xx – 999xx <span class="text-slate-400">(示例格式)</span></td>
+                <td class="py-3 px-4">907 + 7位</td>
+                <td class="py-3 px-4">无州级消费税（部分市镇有地方税）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="bg-amber-50/80 p-4 border-t border-amber-200 text-xs sm:text-sm text-amber-950">
+          <strong>充值安全警示：</strong>如日后需购买付费应用，请务必通过苹果官方渠道或正规授权渠道支付，<strong>切勿购买来路不明的低价“黑卡”礼品卡</strong>，否则极易触发苹果风控导致账户永久封停且余额无法追回。
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 模块 5：核心安全防锁机与日常使用红线                                    -->
+    <!-- ===================================================================== -->
+    <section id="security" class="scroll-mt-24 space-y-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-tech">Security Rules · 安全红线</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-navy mt-1">核心安全防锁机与日常使用准则</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- 应该做 -->
+        <div class="bg-white rounded-2xl border-2 border-emerald-200 p-6 shadow-sm space-y-4 print-break-inside-avoid">
+          <div class="flex items-center gap-2.5 text-safe font-bold text-base sm:text-lg">
+            <span class="w-7 h-7 rounded-full bg-emerald-100 flex items-center justify-center shrink-0">✓</span>
+            应该这样做（安全习惯）
+          </div>
+          <ul class="space-y-3 text-sm text-slate-700 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="text-safe font-bold mt-0.5">•</span>
+              <span><strong>仅在 App Store 登录：</strong>下载完所需应用后，可随时退出并切回您原来的常用地区商店账号，已下载的应用会保留在手机桌面。</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-safe font-bold mt-0.5">•</span>
+              <span><strong>务必开启双重认证（2FA）：</strong>绑定您本人长期使用的手机号，防止他人仅凭密码登录您的账户。</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-safe font-bold mt-0.5">•</span>
+              <span><strong>妥善备份基础信息：</strong>将注册邮箱、密码与出生日期记录在可信的本地密码管理器中。</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-safe font-bold mt-0.5">•</span>
+              <span><strong>按需切回更新应用：</strong>当美区下载的 App 需要更新时，短暂在 App Store 切回该账号完成更新后再切回原账号即可。</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 千万别做 -->
+        <div class="bg-white rounded-2xl border-2 border-red-200 p-6 shadow-sm space-y-4 print-break-inside-avoid">
+          <div class="flex items-center gap-2.5 text-danger font-bold text-base sm:text-lg">
+            <span class="w-7 h-7 rounded-full bg-red-100 flex items-center justify-center shrink-0">✕</span>
+            千万别这样做（高危红线）
+          </div>
+          <ul class="space-y-3 text-sm text-slate-700 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="text-danger font-bold mt-0.5">•</span>
+              <span><strong>不要在系统“设置”登录主 iCloud：</strong>会导致照片、备忘录、通讯录混乱，若账户异常还可能触发“查找我的 iPhone”锁机。</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-danger font-bold mt-0.5">•</span>
+              <span><strong>不要购买或共享陌生人成品号：</strong>共享账号极易被号主远程锁机勒索，且存在严重的隐私泄露与封号风险。</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-danger font-bold mt-0.5">•</span>
+              <span><strong>不要向任何人泄露密码和验证码：</strong>包括所谓的“代注册客服”，苹果官方客服也绝不会向您索要登录密码。</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-danger font-bold mt-0.5">•</span>
+              <span><strong>不要频繁更换地区或异常充值：</strong>短时间内反复跨区切换或使用非正规渠道礼品卡，极易触发账户停用。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 模块 6：交互式常见报错与故障排查向导（分类筛选 + 手风琴）                -->
+    <!-- ===================================================================== -->
+    <section id="troubleshooting" class="scroll-mt-24 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-tech">Troubleshooting · 故障排查</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-navy mt-1">常见报错与故障排查向导</h2>
+        </div>
+
+        <!-- 分类筛选按钮（纯按钮交互，零表单输入） -->
+        <div class="flex flex-wrap gap-1.5 no-print" role="group" aria-label="故障分类筛选">
+          <button type="button" onclick="filterFaq('all')" data-filter="all"
+                  class="faq-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-navy text-white transition-colors">
+            全部问题 (6)
+          </button>
+          <button type="button" onclick="filterFaq('register')" data-filter="register"
+                  class="faq-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:border-navy transition-colors">
+            注册与验证
+          </button>
+          <button type="button" onclick="filterFaq('store')" data-filter="store"
+                  class="faq-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:border-navy transition-colors">
+            商店与更新
+          </button>
+          <button type="button" onclick="filterFaq('account')" data-filter="account"
+                  class="faq-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:border-navy transition-colors">
+            锁定与申诉
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-3" id="faq-list">
+        <!-- FAQ 1 -->
+        <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-category="register">
+          <button type="button" onclick="toggleFaq(this)" class="w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors">
+            <span class="font-bold text-navy text-sm sm:text-base">1. 提示“此时无法创建您的账户”怎么办？</span>
+            <svg class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div class="faq-body hidden px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-600 space-y-2 border-t border-slate-100">
+            <p><strong>常见原因：</strong>① 所填邮箱已被注册或手机号绑定账户数量达到上限；② 短时间内多次提交触发苹果频率风控；③ 当前网络环境异常或浏览器缓存冲突。</p>
+            <p><strong>合规解法：</strong>更换常用主流浏览器的无痕模式，使用本人正常家庭宽带或手机 4G/5G 流量，等待 24 小时后重试；若仍提示受限，可通过苹果官方支持渠道联系客服人工协助。</p>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-category="store">
+          <button type="button" onclick="toggleFaq(this)" class="w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors">
+            <span class="font-bold text-navy text-sm sm:text-base">2. App Store 激活时付款方式看不到“无 (None)”选项？</span>
+            <svg class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div class="faq-body hidden px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-600 space-y-2 border-t border-slate-100">
+            <p><strong>常见原因：</strong>① 直接在“设置”里修改老账号地区，且该账号存在未到期订阅或余额；② 未通过“搜索并下载一款免费应用”来触发商店首次检查流程。</p>
+            <p><strong>合规解法：</strong>退出当前检查页面，先确保登录的是全新注册的美区账户，在 App Store 内搜索一款<strong>完全免费</strong>的官方应用点击“获取”，从弹窗进入“检查 (Review)”即可看到“无 (None)”或直接不勾选任何卡片跳过。</p>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-category="register">
+          <button type="button" onclick="toggleFaq(this)" class="w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors">
+            <span class="font-bold text-navy text-sm sm:text-base">3. 收不到邮箱验证码或手机短信验证码？</span>
+            <svg class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div class="faq-body hidden px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-600 space-y-2 border-t border-slate-100">
+            <p><strong>邮箱排查：</strong>请检查邮箱的“垃圾邮件 / 订阅邮件 / 已拦截”文件夹，确认填写的邮箱拼写无误。</p>
+            <p><strong>短信排查：</strong>确认国家区号为 <strong>+86</strong> 且号码前后无多余空格；检查手机或运营商是否开启了“拦截境外/陌生商业短信”功能；若仍收不到，可在验证界面切换为 <strong>“语音来电”</strong> 接收验证码。</p>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-category="register">
+          <button type="button" onclick="toggleFaq(this)" class="w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors">
+            <span class="font-bold text-navy text-sm sm:text-base">4. 网页端注册后提示需要完善双重认证？</span>
+            <svg class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div class="faq-body hidden px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-600 space-y-2 border-t border-slate-100">
+            <p><strong>说明：</strong>通过网页端新建的 Apple Account，系统通常会要求在受信任的 Apple 设备（如 iPhone、iPad 或 Mac）上完成首次登录与双重认证配置。按 Tab 1 第 4–6 步在 App Store 登录并验证即可正常启用。</p>
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-category="store">
+          <button type="button" onclick="toggleFaq(this)" class="w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors">
+            <span class="font-bold text-navy text-sm sm:text-base">5. 切回原账号后，已下载的美区 App 无法更新或提示输入密码？</span>
+            <svg class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div class="faq-body hidden px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-600 space-y-2 border-t border-slate-100">
+            <p><strong>原因：</strong>App Store 的应用更新与购买时所使用的账户绑定。如果某应用是用美区账户下载的，在国区账户下更新时会提示输入当时下载该应用的美区账户密码。</p>
+            <p><strong>正确做法：</strong>在 App Store 退出当前商店账号，短暂切回美区账户点击“更新”，更新完毕后再切回原常用地区账号即可。</p>
+          </div>
+        </div>
+
+        <!-- FAQ 6 -->
+        <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-category="account">
+          <button type="button" onclick="toggleFaq(this)" class="w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors">
+            <span class="font-bold text-navy text-sm sm:text-base">6. 账户提示“已停用”或“出于安全原因已锁定”怎么办？</span>
+            <svg class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div class="faq-body hidden px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-600 space-y-2 border-t border-slate-100">
+            <p><strong>官方申诉途径：</strong>请直接前往苹果官方账户找回页面
+              <a href="https://iforgot.apple.com" target="_blank" rel="noopener noreferrer" class="text-tech underline font-medium">iforgot.apple.com</a>
+              按提示验证身份并解锁；如提示“您的账户已在 App Store 和 iTunes 中被停用”，可点击弹窗中的支持链接或联系 Apple 官方客服申请人工复核。切勿轻信任何收费“代解封”服务。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 模块 7：底部合规与免责声明区 + 操作按钮                                 -->
+    <!-- ===================================================================== -->
+    <section id="compliance" class="scroll-mt-24">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="space-y-2">
+          <h2 class="text-lg font-bold text-navy">合规与免责声明</h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            1. <strong>免费与独立声明：</strong>Apple Account（原 Apple ID）由 Apple Inc. 官方免费提供注册，本页面仅为独立第三方整理的公开操作流程与安全科普指南，与 Apple Inc. 无任何隶属、授权或合作关系。<br />
+            2. <strong>合法使用原则：</strong>严禁将本指南用于批量注册、倒卖账号、黑灰产引流或任何违反当地法律法规及 Apple 媒体服务条款的用途。<br />
+            3. <strong>隐私零收集：</strong>本页面为纯静态前端文档，勾选进度仅保存在您当前浏览器的本地存储中，不会向任何服务器发送您的数据。
+          </p>
+        </div>
+
+        <!-- 底部操作按钮区 -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-100 no-print">
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="window.print()"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" />
+              </svg>
+              打印 / 导出为 PDF
+            </button>
+
+            <button type="button" id="reset-btn" onclick="handleResetClick()"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-red-50 text-slate-700 hover:text-danger border border-slate-300 hover:border-red-300 text-xs sm:text-sm font-semibold transition-colors">
+              重置勾选进度
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500">
+            <a href="https://support.apple.com/zh-cn/108647" target="_blank" rel="noopener noreferrer" class="hover:text-tech underline">Apple 官方支持文档</a>
+            <a href="https://iforgot.apple.com" target="_blank" rel="noopener noreferrer" class="hover:text-tech underline">找回 Apple 账户</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 轻量 Toast 提示（替代 alert/confirm） -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-navy text-white text-xs sm:text-sm px-4 py-3 rounded-xl shadow-lg transition-opacity duration-200"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 原生 JavaScript 交互逻辑                                               -->
+  <!-- ===================================================================== -->
+  <script>
+    // 所有可勾选项目 ID（4 项准备清单 + 6 项核心步骤 = 共 10 项）
+    const CHECK_IDS = [
+      'prep-1', 'prep-2', 'prep-3', 'prep-4',
+      'step-1', 'step-2', 'step-3', 'step-4', 'step-5', 'step-6'
+    ];
+    const STORAGE_KEY = 'apple_account_guide_progress_v1';
+    let checkedSet = new Set();
+    let resetConfirmPending = false;
+    let resetTimer = null;
+    let toastTimer = null;
+
+    /**
+     * 显示右下角轻量提示
+     */
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2600);
+    }
+
+    /**
+     * 从本地存储读取勾选进度
+     */
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) {
+            checkedSet = new Set(arr.filter(id => CHECK_IDS.includes(id)));
+          }
+        }
+      } catch (e) {
+        // 忽略隐私模式下 localStorage 不可用的情况
+      }
+      renderProgress();
+    }
+
+    /**
+     * 保存勾选进度到本地存储
+     */
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(checkedSet)));
+      } catch (e) {
+        // 忽略存储异常
+      }
+    }
+
+    /**
+     * 切换某一项的勾选状态
+     */
+    function toggleCheck(id) {
+      if (checkedSet.has(id)) {
+        checkedSet.delete(id);
+      } else {
+        checkedSet.add(id);
+      }
+      saveProgress();
+      renderProgress();
+    }
+
+    /**
+     * 同步更新所有勾选 UI 与顶部进度条
+     */
+    function renderProgress() {
+      const total = CHECK_IDS.length;
+      const done = checkedSet.size;
+      const percent = Math.round((done / total) * 100);
+
+      // 更新顶部进度文字与进度条
+      const textDesktop = document.getElementById('progress-text-desktop');
+      const textMobile = document.getElementById('progress-text-mobile');
+      const barDesktop = document.getElementById('progress-bar-desktop');
+      const barMobile = document.getElementById('progress-bar-mobile');
+
+      if (textDesktop) textDesktop.textContent = `${percent}% (${done}/${total})`;
+      if (textMobile) textMobile.textContent = `${percent}%`;
+      if (barDesktop) barDesktop.style.width = `${percent}%`;
+      if (barMobile) barMobile.style.width = `${percent}%`;
+
+      // 更新准备清单复选框样式
+      document.querySelectorAll('.check-btn').forEach(btn => {
+        const id = btn.getAttribute('data-id');
+        const svg = btn.querySelector('svg');
+        const isDone = checkedSet.has(id);
+        if (isDone) {
+          btn.classList.add('bg-safe', 'border-safe');
+          btn.classList.remove('border-slate-300');
+          if (svg) svg.classList.remove('hidden');
+        } else {
+          btn.classList.remove('bg-safe', 'border-safe');
+          btn.classList.add('border-slate-300');
+          if (svg) svg.classList.add('hidden');
+        }
+      });
+
+      // 更新步骤“标记已完成”按钮样式
+      document.querySelectorAll('.step-mark-btn').forEach(btn => {
+        const id = btn.getAttribute('data-id');
+        const label = btn.querySelector('span');
+        const isDone = checkedSet.has(id);
+        if (isDone) {
+          btn.classList.add('bg-emerald-50', 'border-safe', 'text-safe');
+          btn.classList.remove('border-slate-300', 'text-slate-700');
+          if (label) label.textContent = '✓ 已完成';
+        } else {
+          btn.classList.remove('bg-emerald-50', 'border-safe', 'text-safe');
+          btn.classList.add('border-slate-300', 'text-slate-700');
+          if (label) label.textContent = '标记已完成';
+        }
+      });
+    }
+
+    /**
+     * 展开/折叠准备清单详情
+     */
+    function toggleDetail(detailId) {
+      const el = document.getElementById(detailId);
+      if (el) {
+        el.classList.toggle('hidden');
+      }
+    }
+
+    /**
+     * 切换多设备指南 Tab
+     */
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.add('hidden');
+      });
+      const activePanel = document.getElementById(tabId);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-navy', 'shadow-sm');
+        btn.classList.add('text-slate-600');
+        btn.setAttribute('aria-selected', 'false');
+      });
+      const activeBtn = document.getElementById('btn-' + tabId);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-white', 'text-navy', 'shadow-sm');
+        activeBtn.classList.remove('text-slate-600');
+        activeBtn.setAttribute('aria-selected', 'true');
+      }
+    }
+
+    /**
+     * 展开/折叠故障排查手风琴
+     */
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const body = item.querySelector('.faq-body');
+      const icon = item.querySelector('.faq-icon');
+      const isHidden = body.classList.contains('hidden');
+
+      if (isHidden) {
+        body.classList.remove('hidden');
+        if (icon) icon.classList.add('rotate-180');
+      } else {
+        body.classList.add('hidden');
+        if (icon) icon.classList.remove('rotate-180');
+      }
+    }
+
+    /**
+     * 按分类筛选故障排查条目
+     */
+    function filterFaq(category) {
+      document.querySelectorAll('.faq-item').forEach(item => {
+        const itemCat = item.getAttribute('data-category');
+        if (category === 'all' || itemCat === category) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+
+      document.querySelectorAll('.faq-filter-btn').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-filter') === category;
+        if (isCurrent) {
+          btn.classList.add('bg-navy', 'text-white');
+          btn.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-600');
+        } else {
+          btn.classList.remove('bg-navy', 'text-white');
+          btn.classList.add('bg-white', 'border', 'border-slate-200', 'text-slate-600');
+        }
+      });
+    }
+
+    /**
+     * 二次点击确认重置勾选进度（不使用 confirm）
+     */
+    function handleResetClick() {
+      const btn = document.getElementById('reset-btn');
+      if (!resetConfirmPending) {
+        resetConfirmPending = true;
+        if (btn) btn.textContent = '再次点击确认重置';
+        showToast('请在 4 秒内再次点击以清空勾选进度');
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          resetConfirmPending = false;
+          if (btn) btn.textContent = '重置勾选进度';
+        }, 4000);
+      } else {
+        clearTimeout(resetTimer);
+        resetConfirmPending = false;
+        if (btn) btn.textContent = '重置勾选进度';
+        checkedSet.clear();
+        saveProgress();
+        renderProgress();
+        showToast('已重置所有勾选进度');
+      }
+    }
+
+    // 页面加载完成后初始化进度
+    document.addEventListener('DOMContentLoaded', loadProgress);
+  </script>
+</body>
+</html>
